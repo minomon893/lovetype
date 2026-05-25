@@ -31,7 +31,8 @@ export default function Home() {
       }}>
         <div style={{ marginBottom: '3rem' }}>
           <h1 style={{ fontSize: '1.2rem', fontWeight: 'normal', color: '#887799', marginBottom: '0.5rem' }}>
-            分からない？伝わらない？それOSの違いかも！
+            分からない？伝わらない？<br />
+            それOSの違いかも！
           </h1>
           <h2 style={{ fontSize: '2.2rem', fontWeight: 'bold', color: '#443355', margin: 0, textShadow: '0 1px 2px rgba(0,0,0,0.1)' }}>
             恋愛話し合いタイプ診断

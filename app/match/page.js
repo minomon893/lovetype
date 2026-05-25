@@ -12,7 +12,7 @@ const matchData = {
   "Mapping-Harmonizer": { score: 30, name: "分析者と避難民", desc: "マッピングタイプの丁寧さが「追及」に変換されやすい。ハーモナイザータイプに安心感を与えながら少しずつ開示する工夫が必要。" },
   "Mapping-Straight": { score: 55, name: "深海と水面", desc: "言葉の裏を読みすぎる側と、読まない側。ストレートタイプが相手からの質問攻めに理解を示すことで、マッピングタイプも少しずつ「この人には深読み不要」と割り切れるようになるかも。" },
   "Mapping-Feeling": { score: 50, name: "思考と感情", desc: "「理論で裏付けたいマッピングタイプと、感覚を重視するフィーリングタイプ。互いの「納得の基準」が異なることを前提にすると、会話が噛み合いやすい。" },
-  "Professor-Professor": { score: 90, name: "最短ルート", desc: "無駄のない息の合った二人。意見が食い違うと「正しさ」を巡って議論が止まらなくなることも。相手の考えもまた一つの正解だと認めることが、お互いの思考を最大限に生かす土壌に。" },
+  "Professor-Professor": { score: 90, name: "最短ルート", desc: "無駄のない息の合った二人。意見が食い違うと「正しさ」を巡って議論が止まらなくなることも。相手の考えもまた一つの正解だと認めることが、お互いの思考を生かす土壌に。" },
   "Professor-Harmonizer": { score: 60, name: "保護者と子供", desc: "プロセッサタイプの現実的で隙のない解決案にハーモナイザータイプも納得。かと思いきや、あとから心が追い付いてないことに気付きがちなので要注意。" },
   "Professor-Straight": { score: 85, name: "マニュアル思考", desc: "事実のみで会話が進む。効率的だが、情緒的な繋がりや互いの内面への理解が生まれにくいが案外気にしないのがこの二人。" },
   "Professor-Feeling": { score: 25, name: "ロボットと人間", desc: "「解決してほしいんじゃない、寄り添って」の典型的な衝突が起きやすい。互いの目的が違うと知ることが最初で最大の関門かも。" },
@@ -48,13 +48,13 @@ export default function MatchPage() {
   };
 
   return (
-    <main style={{ padding: '2rem 1rem', textAlign: 'center', background: '#fdfbf7', minHeight: '100vh', fontFamily: "'游明朝', 'Yu Mincho', serif" }}>
-      <Link href="/" style={{ position: 'fixed', top: '20px', left: '20px', color: '#5c544d', fontWeight: 'bold' }}>← TOP</Link>
+    <main style={{ padding: '2rem 1.5rem', textAlign: 'center', background: '#fdfbf7', minHeight: '100vh', fontFamily: "'游明朝', 'Yu Mincho', serif", boxSizing: 'border-box' }}>
+      <Link href="/" style={{ position: 'fixed', top: '20px', left: '20px', color: '#5c544d', fontWeight: 'bold' }}>← TOPに戻る</Link>
       
       <h1 style={{ marginBottom: '2rem' }}>相性診断</h1>
 
       {!isRevealed ? (
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', margin: '2rem 0', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', margin: '2rem 0', flexWrap: 'wrap' }}>
           {[ {type: leftType, set: setLeftType}, {type: rightType, set: setRightType} ].map((item, idx) => (
             <div key={idx} className="char-box">
               <div className="scroll-inner">
@@ -79,10 +79,10 @@ export default function MatchPage() {
       {!isRevealed && <button onClick={handleMatch} className="match-btn">相性を見る</button>}
 
       {isRevealed && result && (
-        <div className="result-effect">
+        <div className="result-effect" style={{ maxWidth: '400px', margin: '0 auto' }}>
           <h2 style={{ fontSize: '1.2rem', color: '#888' }}>{result.name}</h2>
           <h2 style={{ fontSize: '5rem', color: '#ff6b6b', margin: '0.5rem 0' }}>{result.score}%</h2>
-          <p style={{ maxWidth: '400px', margin: '1rem auto', lineHeight: '1.8' }}>{result.desc}</p>
+          <p style={{ lineHeight: '1.8' }}>{result.desc}</p>
           <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <Link href="/dictionary" className="dict-link">各タイプの説明を見る</Link>
             <button onClick={() => { setIsRevealed(false); setResult(null); }} className="reset-btn">別の相性を試す</button>
@@ -90,20 +90,28 @@ export default function MatchPage() {
         </div>
       )}
 
-      <div style={{ marginTop: '4rem', padding: '1.5rem', background: '#fcfcfc', borderRadius: '15px', color: '#aaa', fontSize: '0.8rem', maxWidth: '500px', margin: '4rem auto 0' }}>
-        <p style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>⚠️ 相性％を見る前のちいさな約束</p>
-        <p style={{ lineHeight: '1.6' }}>
-          この数値はふたりの関係を決定するものではありません。人は誰しも全てのタイプの側面を持っており、これはあくまで話し合いにおける「OS（初期設定）」の傾向です。％が低い場合も、お互いの工夫や理解を深めるチャンスだと捉えてみてくださいね。
-        </p>
-      </div>
+      {!isRevealed && (
+        <div style={{ marginTop: '4rem', padding: '1.5rem', background: '#fcfcfc', borderRadius: '15px', color: '#aaa', fontSize: '0.8rem', maxWidth: '500px', margin: '4rem auto 0' }}>
+          <p style={{ fontWeight: 'bold', marginBottom: '1rem' }}>
+            ⚠️ 相性％を見る前のお約束
+          </p>
+          <p style={{ lineHeight: '1.8', fontSize: '0.95rem' }}>
+            この数値は、ふたりの関係を決定するものではありません。<br />
+            人は誰しも全てのタイプの側面を持っており、<br />
+            これはあくまで話し合いにおけるOS（初期設定）の傾向です。<br />
+            ％が低い場合も、お互いの工夫や理解を深める<br />
+            チャンスだと捉えてみてくださいね。
+          </p>
+        </div>
+      )}
 
       <style jsx>{`
-        .char-box { width: 160px; height: 260px; border: 2px solid #e0ddd8; border-radius: 20px; overflow: hidden; background: #fff; text-align: left; }
+        .char-box { width: 140px; height: 240px; border: 2px solid #e0ddd8; border-radius: 20px; overflow: hidden; background: #fff; text-align: left; }
         .scroll-inner { height: 100%; overflow-y: auto; padding: 10px; }
-        .card { display: flex; flex-direction: column; align-items: center; padding: 10px 5px; cursor: pointer; border-radius: 12px; gap: 4px; margin-bottom: 8px; }
+        .card { display: flex; flex-direction: column; align-items: center; padding: 8px 5px; cursor: pointer; border-radius: 12px; gap: 4px; margin-bottom: 8px; }
         .card.selected { background: #fff1f1; border: 1px solid #ffcccc; }
-        .card img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
-        .type-label { font-size: 0.75rem; white-space: nowrap; }
+        .card img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .type-label { font-size: 0.7rem; white-space: nowrap; }
         .match-btn { padding: 1rem 3rem; background: #443355; color: white; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; }
         .result-effect { animation: pop 0.6s ease-out; }
         @keyframes pop { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
